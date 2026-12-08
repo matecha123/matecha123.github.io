@@ -423,19 +423,30 @@ tr.hi td b{color:var(--coral)}
 @media (max-width:620px){.k{font-size:9px;letter-spacing:.16em}.hero-note{font-size:8.8px;letter-spacing:.1em}}
 
 @media print{
+  @page{margin:13mm}
+  :root{--ivory:#111;--ivory-88:#1c1c1c;--ivory-74:#2b2b2b;--ivory-62:#3d3d3d;--coral:#9E3A26;--coral-2:#9E3A26;--champagne:#5C4C33;--silver:#4a4a4a;--glass:transparent;--glass-2:transparent;--line:#dcdcdc;--line-2:#c8c8c8}
   body{background:#fff;color:#111}
-  .case+.case{break-before:page;border-top:0;padding-top:0}
-  body::before,#sky,.topbar,.progress,.hero-actions,.casebar,.ctabs,.cmp input[type=range],.cmp-line,.cmp-knob,.skip{display:none!important}
+  body::before,#sky,.topbar,.progress,.hero-actions,.casebar,.ctabs,.chips,.cmp input[type=range],.cmp-line,.cmp-knob,.skip,.vlist{display:none!important}
   .case{display:block!important}
-  .casebar,.nav{display:none!important}
-  .section,.hero{padding:22px 0;border-color:#ddd}
-  .block{padding:14px 0}
-  .chart,.pillar,.stat,.doc,.callout,.tw{background:#fff!important;border-color:#ddd;color:#111}
-  .block p,.lead,.pillar p,.hb-h,.stat p,.doc span.sub{color:#333}
-  h1,h2,h3,h4,.serif{color:#111}
-  .k,.mono,.case-meta,.block-h .bn{color:#666}
+  .case+.case{break-before:page;border-top:0;padding-top:0}
+  .section,.hero{padding:18px 0;border-color:#ddd}
+  .block{padding:12px 0}
+  .chart,.pillar,.stat,.doc,.callout,.sb li,.cmp,.tw,.loopfig,.vplayer{break-inside:avoid;background:#fff!important;border-color:#ddd}
+  .tw{border:1px solid #ddd}
+  .hb-t{background:#ececec}
+  .hb-t i{background:#8c7a5c!important}
+  .hb.key .hb-t i{background:#9E3A26!important}
+  .vb i{background:#c0715c!important}
+  .vs{background:#fff}
+  .vs-row>div+div{background:#faf6f2}
+  .cmp-lbl{background:#fff;border-color:#ccc;color:#111}
+  .cmp-lbl.b{color:#9E3A26}
   .rv{opacity:1!important;transform:none!important}
-  .vplayer,.loopfig,.cmp{break-inside:avoid}
+  .portrait img{filter:grayscale(1)}
+  .portrait .orbits{display:none}
+  .masthead{border-color:#ccc}
+  a{text-decoration:none;color:inherit}
+  h1,h2,h3,h4,.serif,strong,b{color:#111}
 }
 </style>
 </head>
