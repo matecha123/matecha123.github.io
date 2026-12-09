@@ -172,8 +172,9 @@
         }
         var X = base.x + (target.x - base.x) * st.e;
         var Y = base.y + (target.y - base.y) * st.e;
-        var cur = rk.getBoundingClientRect();
         var scale = 1 + (150 / 84 - 1) * st.e;
+        rk.style.transform = "none";
+        var cur = rk.getBoundingClientRect();
         rk.style.transform =
           "translate3d(" + (X - (cur.left + cur.width / 2)) + "px," + (Y - (cur.top + cur.height / 2)) + "px,0) scale(" + scale + ")";
         applyState(rk, st);
@@ -253,12 +254,13 @@
         var st = rocketState(e);
         var base = { x: document.documentElement.clientWidth / 2 + 162, y: vh - 128 };
         var dr = dock.getBoundingClientRect();
-        var rrect = rk.getBoundingClientRect();
         var tx = dr.left + dr.width / 2;
         var ty = dr.top + dr.height / 2;
         var X = base.x + (tx - base.x) * st.e;
         var Y = base.y + (ty - base.y) * st.e;
         var scale = 84 / 150 + (1 - 84 / 150) * st.e;
+        rk.style.transform = "none";
+        var rrect = rk.getBoundingClientRect();
         rk.style.transform =
           st.e >= 1 ? "" : "translate3d(" + (X - (rrect.left + rrect.width / 2)) + "px," + (Y - (rrect.top + rrect.height / 2)) + "px,0) scale(" + scale + ")";
         applyState(rk, st);
