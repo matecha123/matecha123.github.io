@@ -387,6 +387,10 @@
 }
 
 /* --------------------------------------------------------------- shared */
+/* the mirrored Manrope 400 subset has a broken space glyph ("ContentStrategy"),
+   so the small card captions use the 500 face that shipped with the site */
+.sg .cap small { font-weight: 500; }
+
 @media (max-width: 560px) {
   /* in-page section labels never wrap onto the body text */
   .pp .ph { flex-wrap: wrap; row-gap: 4px; }
