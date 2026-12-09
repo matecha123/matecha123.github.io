@@ -27,4 +27,22 @@
   document.querySelectorAll('a[href$="#"]').forEach(function (a) {
     a.addEventListener("click", function (e) { e.preventDefault(); });
   });
+
+  // Framer scales fixed-width code components to their column (inline zoom)
+  function fitZoom() {
+    document.querySelectorAll('div[style*="zoom"]').forEach(function (el) {
+      var style = el.getAttribute("style") || "";
+      var m = /width:\s*(\d+(?:\.\d+)?)px/.exec(style);
+      if (!m || !el.parentElement) return;
+      var fixed = parseFloat(m[1]);
+      var avail = el.parentElement.clientWidth;
+      if (!fixed || !avail) return;
+      var z = Math.min(1, avail / fixed);
+      el.style.zoom = String(Math.round(z * 1000) / 1000);
+    });
+  }
+  fitZoom();
+  window.addEventListener("load", fitZoom);
+  window.addEventListener("resize", fitZoom);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitZoom);
 })();
