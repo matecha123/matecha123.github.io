@@ -295,7 +295,10 @@
 @container (max-width: 1080px){
   .pt .layout{grid-template-columns:minmax(0,1fr)}
 }
-.pt .card .fs-sb{aspect-ratio:auto;min-height:100%;justify-content:flex-start}
+.pt .fs-cuts{display:grid;gap:0;margin-top:16px;text-align:left;border-top:1px solid var(--line)}
+.pt .fs-cuts div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.06);padding:8px 2px}
+.pt .fs-cuts span{font-size:10px;letter-spacing:.04em;color:var(--mute);flex:none}
+.pt .fs-cuts b{font-size:11.5px;font-weight:600;color:var(--txt);text-align:right;line-height:1.4}
 .pt .fs-sb{display:flex;flex-direction:column;gap:10px;padding:18px 16px;text-align:left;background:#0d0d0d}
 .pt .fs-sb div{display:flex;flex-direction:column;gap:2px;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:8px}
 .pt .fs-sb div:last-child{border-bottom:none;padding-bottom:0}
@@ -443,24 +446,30 @@
 </div>
 </div>
 <div class="cards c3">
-<div class="card"><div class="pic fs-sb">
-<div><span>CUT 1 · 0–3s</span><b>샤워기 물을 유리컵에</b></div>
-<div><span>CUT 2 · 3–9s</span><b>물을 증발시킨 자국</b></div>
-<div><span>CUT 3 · 9–16s</span><b>비누 거품이 덜 생김</b></div>
-<div><span>CUT 4 · 16–24s</span><b>펌프 → 젤 → 거품</b></div>
-</div><h4>A · Water Check · 24초</h4><p>“This is what’s in your shower water.”</p></div>
-<div class="card"><div class="pic fs-sb">
-<div><span>CUT 1 · 0–4s</span><b>젖은 머리, 물기</b></div>
-<div><span>CUT 2 · 4–10s</span><b>타월 드라이</b></div>
-<div><span>CUT 3 · 10–16s</span><b>조명 아래 빛의 고리</b></div>
-<div><span>CUT 4 · 16–20s</span><b>제품·캡션</b></div>
-</div><h4>B · Halo Reveal · 20초</h4><p>“Watch the halo.”</p></div>
-<div class="card"><div class="pic fs-sb">
-<div><span>CUT 1 · 0–6s</span><b>욕실 선반의 주 1회 제품</b></div>
-<div><span>CUT 2 · 6–14s</span><b>디톡스는 일요일만</b></div>
-<div><span>CUT 3 · 14–24s</span><b>매일 쓰는 달무리</b></div>
-<div><span>CUT 4 · 24–30s</span><b>번들·가격</b></div>
-</div><h4>C · Routine Swap · 30초</h4><p>“I stopped saving detox for Sunday.”</p></div>
+<div class="card"><h4>A · Water Check · 24초</h4><p>“This is what’s in your shower water.”</p>
+<div class="fs-cuts">
+<div><span>0–3s</span><b>샤워기 물을 유리컵에</b></div>
+<div><span>3–9s</span><b>물을 증발시킨 자국·흰 막</b></div>
+<div><span>9–16s</span><b>비누 거품이 덜 생김</b></div>
+<div><span>16–24s</span><b>펌프 → 젤 → 거품</b></div>
+</div>
+</div>
+<div class="card"><h4>B · Halo Reveal · 20초</h4><p>“Watch the halo.”</p>
+<div class="fs-cuts">
+<div><span>0–4s</span><b>젖은 머리, 물기</b></div>
+<div><span>4–10s</span><b>타월 드라이</b></div>
+<div><span>10–16s</span><b>조명 아래 머리 위 빛의 고리</b></div>
+<div><span>16–20s</span><b>제품·캡션</b></div>
+</div>
+</div>
+<div class="card"><h4>C · Routine Swap · 30초</h4><p>“I stopped saving detox for Sunday.”</p>
+<div class="fs-cuts">
+<div><span>0–6s</span><b>욕실 선반의 주 1회 제품</b></div>
+<div><span>6–14s</span><b>디톡스는 일요일만</b></div>
+<div><span>14–24s</span><b>매일 쓰는 달무리로 교체</b></div>
+<div><span>24–30s</span><b>번들·가격</b></div>
+</div>
+</div>
 </div>
 <p class="note">하지 않은 주장 — “펌프 거품이 경수 세정력을 높인다”는 시험 전 가설이라 쓰지 않았습니다. 완성품 임상도 아직 전이어서, 주장 대신 조건(pH 5.5 + 피트산 킬레이트)으로만 말합니다.</p>
 </div>
