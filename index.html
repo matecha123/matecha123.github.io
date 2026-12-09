@@ -259,5 +259,88 @@
     <!-- End of bodyEnd -->
 <script src="/assets/js/site.js" defer></script>
 <script src="/assets/js/home.js" defer></script>
+<style id="mobile-fixes">
+/* ------------------------------------------------------------------
+   matecha123.github.io — mobile fixes (390px iPhone), 2026-12-09
+   loaded last on every page, after the inline page CSS and site.css
+   ------------------------------------------------------------------ */
+
+/* ---------------------------------------------------------------- home
+   the fixed nav is a 120px transparent overlay: on a phone it swallows taps
+   on the content below it and text scrolls under the pill unreadably */
+@media (max-width: 760px) {
+  .framer-bp3pd8-container {
+    height: 64px;
+    background: linear-gradient(180deg, rgba(5, 6, 10, .92) 45%, rgba(5, 6, 10, 0));
+  }
+}
+
+/* Featured Works gallery: the sticky horizontal track became a vertical
+   stack on mobile, but the track kept its max-content width (485px), so
+   every card was 445px wide and got cut on the right. Constrain the
+   track to the viewport, fit one card per screen, and rebalance the
+   intro (heading + scroll pill + astronaut). */
+@media (max-width: 760px) {
+  .sg .stick { display: block; padding: 56px 0 64px; }
+  .sg .track { width: 100%; max-width: 100%; padding: 0 18px; gap: 44px; }
+  .sg .intro { display: block; position: relative; }
+  .sg .intro h2 { font-size: clamp(38px, 10.4vw, 48px); padding-right: 92px; }
+  .sg .intro h2 small { font-size: 12px; margin-top: 14px; padding-right: 0; }
+  .sg .intro h2 small.cta { font-size: 12px; padding: 8px 12px 8px 15px; gap: 8px; margin-top: 16px; }
+  .sg .girl { position: absolute; right: 0; top: -4px; width: 82px; }
+  .sg .work, .sg .work .frame { max-width: 100%; }
+  .sg .cap h3 { font-size: 19px; gap: 8px; }
+  .sg .cap p { font-size: 13.5px; line-height: 1.55; }
+  .sg .cap small { font-size: 12px; margin-top: 8px; }
+}
+@media (max-width: 560px) {
+  .sg .track { padding: 0 16px; gap: 40px; }
+  .sg .intro h2 { font-size: 40px; padding-right: 84px; }
+  .sg .intro h2 small.cta { font-size: 11.5px; padding: 8px 11px; }
+  .sg .girl { width: 72px; top: 0; }
+}
+
+/* ------------------------------------------------------- about / passport
+   .photo img has width/height attributes; site.css makes it height:auto,
+   so the 1024px bitmap blew out of the 175×230 passport frame and showed
+   a random crop of the avatar. Restore the intended bottom-anchored crop. */
+.pp .photo img { width: auto; height: 105%; max-width: none; object-fit: cover; object-position: 50% 50%; }
+
+@media (max-width: 560px) {
+  .pp .photo img { height: 100%; }
+}
+
+/* ------------------------------------------------------------ case pages
+   forest-v2 / dac-v2 (.cs): the one-column grid used a plain 1fr, whose
+   auto minimum was the 907px-wide sticky TOC, so main stayed 867px wide
+   and every line was cut on the right. */
+@media (max-width: 760px) {
+  .cs .layout { grid-template-columns: minmax(0, 1fr); }
+  .cs aside.toc { min-width: 0; }
+  .cs main { min-width: 0; }
+  .cs .meta, .cs .stats { grid-template-columns: 1fr; gap: 18px; }
+  /* the chapter list scrolls sideways; fade the edge so the cut reads as "more" */
+  .cs .toc ul { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, #000 88%, transparent 100%); }
+}
+
+/* gibuntat / farmskin (.pt): the funnel diagram is a fixed 260px square and
+   sits in a 1fr 300px grid that never collapsed on mobile */
+@media (max-width: 720px) {
+  /* this section carries an inline 1fr 300px grid, so it needs !important */
+  .pt .side { grid-template-columns: 1fr !important; gap: 24px; }
+  .pt .nest { width: min(260px, 100%); margin: 0 auto; max-width: 100%; }
+  .pt .fs-bars { height: 128px; }
+  .pt .toc ul { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, #000 88%, transparent 100%); }
+}
+
+/* --------------------------------------------------------------- shared */
+@media (max-width: 560px) {
+  /* in-page section labels never wrap onto the body text */
+  .pp .ph { flex-wrap: wrap; row-gap: 4px; }
+  /* the "click the sky" hint floats past the right edge of the phone */
+  .sg .hint { left: auto; right: 0; font-size: 11px; bottom: calc(100% + 78px); }
+}
+
+</style>
 </body>
 </html>
