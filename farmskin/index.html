@@ -295,6 +295,11 @@
 @container (max-width: 1080px){
   .pt .layout{grid-template-columns:minmax(0,1fr)}
 }
+.pt .fs-sb{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:18px 16px;text-align:left;background:#0d0d0d}
+.pt .fs-sb div{display:flex;flex-direction:column;gap:2px;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:8px}
+.pt .fs-sb div:last-child{border-bottom:none;padding-bottom:0}
+.pt .fs-sb span{font-size:9.5px;letter-spacing:.06em;color:var(--mute)}
+.pt .fs-sb b{font-size:11.5px;font-weight:600;color:var(--txt);line-height:1.35}
 @container (max-width: 900px){
   .pt .fs-kpis,.pt .fs-kpilist{grid-template-columns:1fr 1fr}
   .pt .fs-charts{grid-template-columns:1fr}
@@ -331,7 +336,7 @@
 </div>
 </div>
 <section class="chap" id="problem">
-<div class="div"><span>01<b>Problem</b></span></div>
+<div class="div"><b>Problem</b></div>
 <div class="col">
 <h3>가장 위험한 경쟁자의 리뷰에서<br/><q>아무도 말하지 않은 불만</q>을 찾았습니다.</h3>
 <p class="p">미국 아마존에서 4.5★·리뷰 1,364건을 가진 medicube Rosemary PDRN. AI 리뷰 요약을 문장 단위로 태깅하니, 보습을 언급한 143건 중 49건이 <b>“오히려 더 건조해졌다”</b>였습니다. 끊어짐을 언급한 24건 중 16건도 부정이었습니다. 경쟁 제품은 ‘두피 쿨링·볼륨’을 팔고 있었지만, 소비자는 <b>‘안 마르는 광택’</b>을 원하고 있었습니다.</p>
@@ -351,7 +356,7 @@
 </div>
 </section>
 <section class="chap" id="research">
-<div class="div"><span>02<b>Research</b></span></div>
+<div class="div"><b>Research</b></div>
 <div class="col">
 <h3>차트 네 장을 같은 기준으로 겹쳐야<br/><q>빈 칸</q>이 보였습니다.</h3>
 <p class="p">수출 통계(관세청), 물 경도(USGS·도시 수질자료), 검색 성장(Spate), 경쟁 가격(2026-12 실측). 네 장을 겹쳤을 때 남은 자리가 정확히 한 칸이었습니다.</p>
@@ -400,7 +405,7 @@
 </div>
 </section>
 <section class="chap" id="opportunity">
-<div class="div"><span>03<b>Opportunity</b></span></div>
+<div class="div"><b>Opportunity</b></div>
 <div class="col">
 <h3>빈 칸은 정확히 한 칸 —<br/><q>매일 · 마트 · 킬레이트 · $1.5 이하</q></h3>
 <p class="p">프레스티지 킬레이트 3종은 모두 $3.40–4.59/oz의 주 1회 제품이고, 마트에 있는 Kitsch($1.20)와 medicube($1.99)는 킬레이트가 아닙니다. 네 조건을 동시에 만족하는 칸이 비어 있었습니다. 제형은 ‘펌프 거품’ 대신 젤-투-폼으로 갔습니다 — 거품이 경수 세정력을 높인다는 건 시험 전 가설이었기 때문에, 같은 거품 경험을 주장 없이 주는 쪽을 택했습니다.</p>
@@ -414,7 +419,7 @@
 </div>
 </section>
 <section class="chap" id="content">
-<div class="div"><span>04<b>Content</b></span></div>
+<div class="div"><b>Content</b></div>
 <div class="col">
 <h3>제품의 한 문장이<br/><q>콘텐츠의 첫 문장</q>이 되게 했습니다.</h3>
 <p class="p">카테고리가 이미 ‘교육형 영상’으로 돌고 있었습니다. 그래서 한 문장 약속을 첫 2초의 훅으로 그대로 옮겼습니다. 축 4개, 훅 3종, 스토리보드 3편.</p>
@@ -437,15 +442,30 @@
 </div>
 </div>
 <div class="cards c3">
-<div class="card"><div class="pic"><div class="big">A</div></div><h4>Water Check · 24초</h4><p>샤워기 물 → 증발 자국 → 비누 거품 → 펌프·젤·거품</p></div>
-<div class="card"><div class="pic"><div class="big">B</div></div><h4>Halo Reveal · 20초</h4><p>젖은 머리 → 타월 드라이 → 조명 아래 빛의 고리</p></div>
-<div class="card"><div class="pic"><div class="big">C</div></div><h4>Routine Swap · 30초</h4><p>욕실 선반의 주 1회 제품 → 매일 쓰는 달무리</p></div>
+<div class="card"><div class="pic fs-sb">
+<div><span>CUT 1 · 0–3s</span><b>샤워기 물을 유리컵에</b></div>
+<div><span>CUT 2 · 3–9s</span><b>물을 증발시킨 자국</b></div>
+<div><span>CUT 3 · 9–16s</span><b>비누 거품이 덜 생김</b></div>
+<div><span>CUT 4 · 16–24s</span><b>펌프 → 젤 → 거품</b></div>
+</div><h4>A · Water Check · 24초</h4><p>“This is what’s in your shower water.”</p></div>
+<div class="card"><div class="pic fs-sb">
+<div><span>CUT 1 · 0–4s</span><b>젖은 머리, 물기</b></div>
+<div><span>CUT 2 · 4–10s</span><b>타월 드라이</b></div>
+<div><span>CUT 3 · 10–16s</span><b>조명 아래 빛의 고리</b></div>
+<div><span>CUT 4 · 16–20s</span><b>제품·캡션</b></div>
+</div><h4>B · Halo Reveal · 20초</h4><p>“Watch the halo.”</p></div>
+<div class="card"><div class="pic fs-sb">
+<div><span>CUT 1 · 0–6s</span><b>욕실 선반의 주 1회 제품</b></div>
+<div><span>CUT 2 · 6–14s</span><b>디톡스는 일요일만</b></div>
+<div><span>CUT 3 · 14–24s</span><b>매일 쓰는 달무리</b></div>
+<div><span>CUT 4 · 24–30s</span><b>번들·가격</b></div>
+</div><h4>C · Routine Swap · 30초</h4><p>“I stopped saving detox for Sunday.”</p></div>
 </div>
 <p class="note">하지 않은 주장 — “펌프 거품이 경수 세정력을 높인다”는 시험 전 가설이라 쓰지 않았습니다. 완성품 임상도 아직 전이어서, 주장 대신 조건(pH 5.5 + 피트산 킬레이트)으로만 말합니다.</p>
 </div>
 </section>
 <section class="chap" id="launch">
-<div class="div"><span>05<b>Launch</b></span></div>
+<div class="div"><b>Launch</b></div>
 <div class="col">
 <h3>실행은 90일,<br/><q>판단 기준을 먼저</q> 정했습니다.</h3>
 <p class="p">크리에이터 단가와 예산은 시장가 견적을 기준으로 한 가정이며, 그렇게 표기했습니다.</p>
@@ -466,7 +486,7 @@
 </div>
 </section>
 <section class="chap" id="wrap">
-<div class="div"><span>06<b>Wrap Up</b></span></div>
+<div class="div"><b>Wrap Up</b></div>
 <div class="col">
 <h3>배운 점</h3>
 <div class="learn">
