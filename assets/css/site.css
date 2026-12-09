@@ -10,3 +10,6 @@ body { background: #000; }
 @media print {
   .nv { display: none !important; }
 }
+
+/* intrinsic-size images keep their ratio while they are still lazy-loading */
+img[width][height] { height: auto; }
