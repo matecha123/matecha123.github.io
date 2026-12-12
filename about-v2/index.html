@@ -411,3 +411,64 @@ footer.ft{position:relative;border-top:1px solid rgba(245,248,253,.5);padding:26
 <script src="/assets/js/about.js" defer></script>
 </body>
 </html>
+<!-- 2026-12 new resume direction: design -> expanded role; channel card first; three-space automation; short-drama system; overseas meme/trend app. Existing projects kept below. -->
+<style>
+.nd{max-width:1100px;margin:0 auto;padding:96px 24px 40px;color:#F3F3F1;font-family:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;box-sizing:border-box}
+.nd *{box-sizing:border-box}
+.nd .nd-eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#A9D9CF;margin:0 0 18px;font-weight:700}
+.nd h2{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 18px;font-weight:800;letter-spacing:-.02em}
+.nd h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#F6E4C4}
+.nd .nd-intro{max-width:720px;color:#A4A7AD;font-size:17px;line-height:1.75;margin:0 0 40px;word-break:keep-all}
+.nd .nd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.nd .nd-card{display:block;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px 26px;color:inherit;text-decoration:none}
+.nd a.nd-card:hover{border-color:rgba(246,228,196,.55)}
+.nd .nd-num{color:#F6E4C4;font-size:13px;font-weight:800;letter-spacing:.18em;margin:0 0 16px}
+.nd .nd-card h3{font-size:22px;line-height:1.35;margin:0 0 12px;font-weight:800;word-break:keep-all}
+.nd .nd-card p{color:#A4A7AD;font-size:15px;line-height:1.75;margin:0 0 18px;word-break:keep-all}
+.nd .nd-tags{display:flex;flex-wrap:wrap;gap:8px}
+.nd .nd-tags span{font-size:12px;color:#F3F3F1;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px}
+.nd .nd-more{color:#A9D9CF;font-size:14px;font-weight:700;margin-top:18px}
+</style>
+<section class="nd" id="nd-direction" aria-label="새로운 직무 방향">
+<p class="nd-eyebrow">New Direction · 2026.12</p>
+<h2>디자인에서 <em>확장된 직무</em></h2>
+<p class="nd-intro">디자인으로 시작해 브랜드·콘텐츠 마케팅, 채널 운영, 그리고 자동화 시스템 구축까지 직무를 확장해 왔습니다. 지금의 핵심 축은 네 가지입니다.</p>
+<div class="nd-grid">
+<article class="nd-card"><p class="nd-num">01</p><h3>영문 K-뷰티 콘텐츠 채널</h3><p>영어권 소비자를 대상으로 K-뷰티 채널을 기획·운영합니다. 해외·국내 뷰티 브랜드의 포맷과 반응을 비교 분석해 릴스 콘텐츠의 기획과 제작에 반영합니다.</p><div class="nd-tags"><span>Global Channel</span><span>Reels</span><span>K-Beauty</span></div></article>
+<a class="nd-card" href="/ai-tool/"><p class="nd-num">02</p><h3>세 공간 자동화 시스템</h3><p>비슷한 계정 분석, 밈 수집, 릴스 운영 — 세 공간을 하나의 워크플로우로 연결해 콘텐츠 제작과 운영을 자동화합니다.</p><div class="nd-tags"><span>Account Analysis</span><span>Meme Collection</span><span>Reels Operation</span></div><p class="nd-more">케이스 보기 →</p></a>
+<article class="nd-card"><p class="nd-num">03</p><h3>숏드라마 「47명의 나」</h3><p>Dreamina 자동 영상 시스템을 활용해 숏드라마 제작을 시스템화한 프로젝트입니다.</p><div class="nd-tags"><span>Short Drama</span><span>Dreamina</span><span>Auto Video System</span></div></article>
+<article class="nd-card"><p class="nd-num">04</p><h3>해외 밈·트렌드 앱 — 밈 수집 공간</h3><p>해외 밈과 트렌드를 수집·분류하는 밈 수집 공간입니다. 수집한 소재를 콘텐츠 기획의 출발점으로 전환합니다.</p><div class="nd-tags"><span>Meme</span><span>Trend</span><span>Collection App</span></div></article>
+</div>
+</section>
+<script>
+(function(){
+var map={
+'Research · UX Funnel · 1-Person Production':'K-Beauty Channel · Automation · Short Drama',
+'지원하시는 포지션과 가장 가까운 케이스부터 보시면 됩니다. 각 케이스에 리서치·설계·제작 과정을 그대로 남겨 두었습니다.':'영문 K-뷰티 채널을 맨 앞에 두고, 세 공간 자동화·숏드라마 시스템·해외 밈 수집 공간까지 — 새로운 직무 방향의 케이스부터 보시면 됩니다. 기존 프로젝트도 그대로 남겨 두었습니다.'
+};
+function leafText(el){return (el.textContent||'').trim();}
+function replaceText(){
+var els=document.querySelectorAll('body *');
+for(var i=0;i<els.length;i++){var el=els[i];if(el.children.length===0&&map.hasOwnProperty(leafText(el))){el.textContent=map[leafText(el)];}}
+}
+function place(){
+var sec=document.getElementById('nd-direction');
+if(!sec)return;
+var heads=document.querySelectorAll('h1,h2,h3,p,div,span');
+var h=null;
+for(var i=0;i<heads.length;i++){if(heads[i].children.length===0&&leafText(heads[i])==='Why Mila'){h=heads[i];break;}}
+if(!h)return;
+var node=h;
+while(node.parentElement&&node.parentElement!==document.body){
+var parent=node.parentElement;
+if(parent.textContent.indexOf('팔리는 이유')>-1&&node.textContent.indexOf('팔리는 이유')===-1)break;
+node=parent;
+}
+if(node.parentElement&&sec.nextElementSibling!==node){node.parentElement.insertBefore(sec,node);}
+}
+function apply(){replaceText();place();}
+apply();
+document.addEventListener('DOMContentLoaded',apply);
+var n=0;var iv=setInterval(function(){apply();if(++n>24)clearInterval(iv);},500);
+})();
+</script>
