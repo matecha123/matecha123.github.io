@@ -441,3 +441,48 @@ document.addEventListener('DOMContentLoaded',apply);
 var n=0;var iv=setInterval(function(){apply();if(++n>24)clearInterval(iv);},500);
 })();
 </script>
+<script>
+/* placement + text fix for the 2026-12 direction section */
+(function(){
+var map={
+'AI Product Design':'Global K-Beauty Channel',
+'AI Content Design':'세 공간 자동화',
+'Global Marketing':'숏드라마 시스템',
+'K-beauty':'해외 밈·트렌드',
+'숏폼 콘텐츠 기획과 제작을 AI로 자동화한 마케팅 툴':'비슷한 계정 분석·밈 수집·릴스 운영, 세 공간을 연결하는 자동화 워크플로우',
+'미국 경수 물에 맞춘 K-샴푸 GTM 케이스 스터디':'북미 시장 샴푸 런칭 — TikTok 릴스 기획·제작과 GTM 전략'
+};
+function replaceText(){
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var nodes=[];var n;
+while(n=walker.nextNode()){nodes.push(n);}
+nodes.forEach(function(node){
+var t=node.nodeValue.trim();
+if(map.hasOwnProperty(t)){node.nodeValue=node.nodeValue.split(t).join(map[t]);}
+});
+}
+function place(){
+var sec=document.getElementById('nd-direction');
+if(!sec)return;
+var hero=document.getElementById('nd-hero-line');
+if(hero&&hero.parentElement){hero.parentElement.removeChild(hero);}
+var heads=document.querySelectorAll('h1,h2,h3');
+var h=null;
+for(var i=0;i<heads.length;i++){
+if(heads[i].textContent.trim().indexOf('Featured Works')===0){h=heads[i];break;}
+}
+if(!h)return;
+var node=h;
+while(node.parentElement&&node.parentElement!==document.body){
+var parent=node.parentElement;
+if(parent.textContent.indexOf('Global K-Beauty Channel')>-1&&node.textContent.indexOf('Global K-Beauty Channel')===-1)break;
+node=parent;
+}
+if(node.parentElement&&sec.nextElementSibling!==node){node.parentElement.insertBefore(sec,node);}
+}
+function apply(){replaceText();place();}
+apply();
+document.addEventListener('DOMContentLoaded',apply);
+var c=0;var iv=setInterval(function(){apply();if(++c>24)clearInterval(iv);},500);
+})();
+</script>
