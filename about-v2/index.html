@@ -551,3 +551,22 @@ document.addEventListener('DOMContentLoaded',apply);
 var c=0;var iv=setInterval(function(){apply();if(++c>24)clearInterval(iv);},500);
 })();
 </script>
+<script>
+/* heading word fix for the 2026-12 direction update */
+(function(){
+function apply(){
+document.querySelectorAll('h1').forEach(function(h1){
+var w=document.createTreeWalker(h1,NodeFilter.SHOW_TEXT);
+var ns=[];var m;
+while(m=w.nextNode()){ns.push(m);}
+ns.forEach(function(node){
+if(node.nodeValue.indexOf('Research')>-1){node.nodeValue=node.nodeValue.split('Research').join('K-Beauty Channel');}
+if(node.nodeValue.indexOf('UX Funnel')>-1){node.nodeValue=node.nodeValue.split('UX Funnel').join('Automation');}
+});
+});
+}
+apply();
+document.addEventListener('DOMContentLoaded',apply);
+var c=0;var iv=setInterval(function(){apply();if(++c>24)clearInterval(iv);},500);
+})();
+</script>
